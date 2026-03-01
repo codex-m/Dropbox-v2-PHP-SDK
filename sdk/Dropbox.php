@@ -47,7 +47,10 @@
             curl_setopt($ch, CURLOPT_POSTFIELDS, $data);
                         
             $r = curl_exec($ch);
-            curl_close($ch);
+            
+            if (PHP_VERSION_ID < 80000) {
+                curl_close($ch);
+            }
             
             if ($json)
                 return json_decode($r, true);
@@ -67,7 +70,11 @@
             curl_setopt($ch, CURLOPT_USERPWD, "$app_key:$app_secret");
             curl_setopt($ch, CURLOPT_POSTFIELDS, $data);
             $r = curl_exec($ch);
-            curl_close($ch);
+            
+            if (PHP_VERSION_ID < 80000) {
+                curl_close($ch);
+            }
+            
             return json_decode($r, true);
         }
         
